@@ -37,12 +37,12 @@ void UPrimitiveSpawnWidget::RenderWidget()
 	ImGui::Text("StaticMesh Actor 생성");
 	ImGui::Spacing();
 
-	// StaticMesh 목록 새로고침 버튼
 	if (ImGui::Button("Refresh Mesh List"))
 	{
 		RefreshStaticMeshList();
 	}
 	ImGui::SameLine();
+
 	if (ImGui::Button("Load Mesh"))
 	{
 		LoadMeshFromFile();

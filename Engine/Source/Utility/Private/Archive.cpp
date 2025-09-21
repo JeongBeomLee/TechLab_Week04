@@ -182,21 +182,10 @@ namespace FArchiveHelpers
 	bool IsBinaryCacheValid(const FString& ObjFilePath)
 	{
 		FString BinaryPath = GetBinaryFilePath(ObjFilePath);
-
 		if (!std::filesystem::exists(BinaryPath))
 		{
 			return false;
 		}
-
-		try
-		{
-			auto objTime = std::filesystem::last_write_time(ObjFilePath);
-			auto binaryTime = std::filesystem::last_write_time(BinaryPath);
-			return binaryTime >= objTime;
-		}
-		catch (const std::filesystem::filesystem_error&)
-		{
-			return false;
-		}
+		return true;
 	}
 }

@@ -394,14 +394,13 @@ UStaticMesh* UAssetManager::LoadStaticMesh(const FString& InFilePath)
 	bool bLoadSuccess = false;
 
 	// 바이너리 캐시가 유효한지 확인
-	if (UStaticMesh::IsBinaryCacheValid(InFilePath))
+	if (FArchiveHelpers::IsBinaryCacheValid(InFilePath))
 	{
 		FString BinaryPath = UStaticMesh::GetBinaryFilePath(InFilePath);
 		UE_LOG("AssetManager: Loading from binary cache: %s", BinaryPath.c_str());
 
 		// 바이너리에서 로드 시도
 		bLoadSuccess = NewStaticMesh->LoadFromBinary(BinaryPath);
-
 		if (bLoadSuccess)
 		{
 			UE_LOG_SUCCESS("StaticMesh 바이너리 캐시 로드 성공: %s", InFilePath.c_str());
@@ -417,7 +416,6 @@ UStaticMesh* UAssetManager::LoadStaticMesh(const FString& InFilePath)
 	UE_LOG("AssetManager: Parsing OBJ file: %s", InFilePath.c_str());
 	FStaticMesh StaticMeshData;
 	bLoadSuccess = FObjImporter::ImportStaticMesh(InFilePath, StaticMeshData);
-
 	if (bLoadSuccess)
 	{
 		NewStaticMesh->SetStaticMeshData(StaticMeshData);
